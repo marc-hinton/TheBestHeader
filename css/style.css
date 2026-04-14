@@ -1,74 +1,108 @@
+/* Design tokens */
+:root {
+    --color-primary: #1ab26b;
+    --color-text: #101010;
+    --color-text-light: #FFF;
+    --color-border: rgba(16, 16, 16, 0.1);
+
+    --spacing-xs: 0.3125rem; /* 5px */
+    --spacing-sm: 0.625rem; /* 10px */
+    --spacing-md: 1.875rem; /* 30px */
+
+    --padding-button-vertical: 0.625rem; /* 10px */
+    --padding-button-horizontal: 1.25rem; /* 20px */
+
+    --border-radius: 0.25rem; /* 4px */
+
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Poppins', 'Helvetica Neue', sans-serif;
+    --font-size-base: 1rem;
+
+    --header-height: 6.25rem; /* 100px */
+}
+
 /* Default styles for the browser */
-*{
+* {
     margin: 0;
     padding: 0;
+}
+
+li {
     list-style: none;
+}
+
+a {
     text-decoration: none;
 }
 
-header{
-    width: 100vw;
-    height: 100px;
-    border-bottom: solid 1px rgba(16, 16, 16, 0.1);
-    font-family: 'Poppins';
+header {
+    width: 100%;
+    height: var(--header-height);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
 }
 
-header .inner{
-    width: 1300px; /* This is the inner width of the content inside of your header (80%, etc) */
+header .inner {
+    max-width: 1300px;
     height: 100%;
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 0 auto;
+    padding: 0 1rem;
 }
 
-header .logo{
-    display: table;
-    height: 100%;
-    float: left;
-}
-
-header .logo div{
-    height: 100%;
-    display: table-cell;
-    vertical-align: middle;
-}
-
-header .logo img{
-    height: 50px;
-    margin-top: 5px; /* Optical alignment of the logo */
-}
-
-header nav{
-    float: right;
+header .logo {
+    display: flex;
+    align-items: center;
     height: 100%;
 }
 
-header nav li{
-    display: table;
+header .logo div {
+    display: flex;
+    align-items: center;
     height: 100%;
-    float: left;
-    margin-right: 30px;
 }
 
-header nav li:last-of-type{
+header .logo img {
+    height: 3.125rem; /* 50px */
+    margin-top: var(--spacing-xs); /* Optical alignment of the logo */
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+header nav li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-right: var(--spacing-md);
+}
+
+header nav li:last-of-type {
     margin-right: 0;
 }
 
 header nav span {
-    display: table-cell;
-    vertical-align: middle;
+    display: flex;
+    align-items: center;
 }
 
-header nav a{
-    color: #101010;
+header nav a {
+    color: var(--color-text);
 }
 
-header nav .button{
-    background-color: #1ab26b; /* This HEX is the color of the button */
-    color: #FFF;
-    padding: 10px 20px;
-    border-radius: 4px;
+header nav .button {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: var(--padding-button-vertical) var(--padding-button-horizontal);
+    border-radius: var(--border-radius);
+    transition: filter 0.2s ease;
 }
 
-header nav .button:hover{
+header nav .button:hover {
     filter: brightness(1.05);
 }
