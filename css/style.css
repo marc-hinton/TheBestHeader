@@ -6,6 +6,23 @@
     text-decoration: none;
 }
 
+/* Skip to content link - hidden by default, visible on focus */
+.skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background-color: #1ab26b;
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+    border-radius: 0 0 4px 0;
+}
+
+.skip-to-content:focus {
+    top: 0;
+}
+
 header{
     width: 100vw;
     height: 100px;
@@ -35,6 +52,16 @@ header .logo div{
 header .logo img{
     height: 50px;
     margin-top: 5px; /* Optical alignment of the logo */
+    max-width: 100%;
+    display: block;
+}
+
+/* Focus styles for logo if wrapped in a link */
+header .logo a:focus,
+header .logo a:focus-visible {
+    outline: 2px solid #1ab26b;
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 header nav{
@@ -60,6 +87,20 @@ header nav span {
 
 header nav a{
     color: #101010;
+    /* Add transition for smooth focus/hover state changes */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Focus styles for keyboard navigation - visible outline */
+header nav a:focus {
+    outline: 2px solid #1ab26b;
+    outline-offset: 2px;
+}
+
+/* Modern focus-visible selector for better UX (only shows outline on keyboard) */
+header nav a:focus-visible {
+    outline: 2px solid #1ab26b;
+    outline-offset: 2px;
 }
 
 header nav .button{
@@ -70,5 +111,22 @@ header nav .button{
 }
 
 header nav .button:hover{
+    filter: brightness(1.05);
+}
+
+/* Focus styles for button element */
+header nav .button:focus {
+    outline: 2px solid #0a5a3d;
+    outline-offset: 2px;
+}
+
+header nav .button:focus-visible {
+    outline: 2px solid #0a5a3d;
+    outline-offset: 2px;
+}
+
+/* Improve button focus visibility */
+header nav .button:focus,
+header nav .button:focus-visible {
     filter: brightness(1.05);
 }
