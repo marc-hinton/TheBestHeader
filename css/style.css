@@ -1,3 +1,34 @@
+/* ========================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ======================================== */
+
+:root {
+    /* Color tokens */
+    --color-primary: #1ab26b;              /* Primary button color */
+    --color-text: #101010;                 /* Main text color */
+    --color-text-light: #FFF;              /* Light text for contrast (e.g., on buttons) */
+    --color-border: rgba(16, 16, 16, 0.1); /* Subtle border color */
+
+    /* Layout tokens */
+    --header-height: 100px;                /* Height of the header */
+    --content-max-width: 1300px;           /* Maximum width of content container */
+
+    /* Spacing tokens */
+    --spacing-nav-gap: 30px;               /* Horizontal gap between nav items */
+    --spacing-button-padding-v: 10px;      /* Vertical padding for buttons */
+    --spacing-button-padding-h: 20px;      /* Horizontal padding for buttons */
+    --spacing-logo-optical: 5px;           /* Optical alignment adjustment for logo */
+
+    /* Dimension tokens */
+    --dimension-logo-height: 50px;         /* Height of logo image */
+    --dimension-border-width: 1px;         /* Border width for header */
+    --dimension-border-radius: 4px;        /* Border radius for buttons */
+
+    /* Interactive tokens */
+    --hover-brightness: 1.05;              /* Brightness filter for hover state */
+}
+
+/* ======================================== */
 /* Default styles for the browser */
 *{
     margin: 0;
@@ -8,13 +39,13 @@
 
 header{
     width: 100vw;
-    height: 100px;
-    border-bottom: solid 1px rgba(16, 16, 16, 0.1);
+    height: var(--header-height);
+    border-bottom: solid var(--dimension-border-width) var(--color-border);
     font-family: 'Poppins';
 }
 
 header .inner{
-    width: 1300px; /* This is the inner width of the content inside of your header (80%, etc) */
+    width: var(--content-max-width); /* This is the inner width of the content inside of your header (80%, etc) */
     height: 100%;
     display: block;
     margin: 0 auto;
@@ -33,8 +64,8 @@ header .logo div{
 }
 
 header .logo img{
-    height: 50px;
-    margin-top: 5px; /* Optical alignment of the logo */
+    height: var(--dimension-logo-height);
+    margin-top: var(--spacing-logo-optical); /* Optical alignment of the logo */
 }
 
 header nav{
@@ -46,7 +77,7 @@ header nav li{
     display: table;
     height: 100%;
     float: left;
-    margin-right: 30px;
+    margin-right: var(--spacing-nav-gap);
 }
 
 header nav li:last-of-type{
@@ -59,16 +90,16 @@ header nav span {
 }
 
 header nav a{
-    color: #101010;
+    color: var(--color-text);
 }
 
 header nav .button{
-    background-color: #1ab26b; /* This HEX is the color of the button */
-    color: #FFF;
-    padding: 10px 20px;
-    border-radius: 4px;
+    background-color: var(--color-primary); /* This HEX is the color of the button */
+    color: var(--color-text-light);
+    padding: var(--spacing-button-padding-v) var(--spacing-button-padding-h);
+    border-radius: var(--dimension-border-radius);
 }
 
 header nav .button:hover{
-    filter: brightness(1.05);
+    filter: brightness(var(--hover-brightness));
 }
