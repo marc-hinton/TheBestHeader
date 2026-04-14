@@ -7,17 +7,20 @@
 }
 
 header{
-    width: 100vw;
+    width: 100%;
     height: 100px;
     border-bottom: solid 1px rgba(16, 16, 16, 0.1);
     font-family: 'Poppins';
+    box-sizing: border-box;
 }
 
 header .inner{
-    width: 1300px; /* This is the inner width of the content inside of your header (80%, etc) */
+    max-width: 1300px; /* This is the inner width of the content inside of your header (80%, etc) */
     height: 100%;
     display: block;
     margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
 header .logo{
@@ -71,4 +74,73 @@ header nav .button{
 
 header nav .button:hover{
     filter: brightness(1.05);
+}
+
+/* Tablet breakpoint (768px to 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+    header {
+        height: 80px;
+    }
+
+    header .logo img {
+        height: 40px;
+    }
+
+    header nav li {
+        margin-right: 20px;
+    }
+
+    header nav a {
+        font-size: 14px;
+    }
+}
+
+/* Mobile breakpoint (under 768px) */
+@media (max-width: 768px) {
+    header {
+        height: 70px;
+    }
+
+    header .logo img {
+        height: 35px;
+        margin-top: 3px;
+    }
+
+    header nav li {
+        margin-right: 15px;
+    }
+
+    header nav a {
+        font-size: 12px;
+    }
+
+    header nav .button {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+
+/* Small mobile breakpoint (under 480px) */
+@media (max-width: 480px) {
+    header {
+        height: 60px;
+    }
+
+    header .logo img {
+        height: 30px;
+        margin-top: 2px;
+    }
+
+    header nav li {
+        margin-right: 10px;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+
+    header nav .button {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
 }
