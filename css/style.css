@@ -17,22 +17,24 @@ header{
 header .inner{
     max-width: 1300px; /* This is the inner width of the content inside of your header (80%, etc) */
     height: 100%;
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 0 auto;
     padding: 0 20px;
     box-sizing: border-box;
 }
 
 header .logo{
-    display: table;
+    display: flex;
+    align-items: center;
     height: 100%;
-    float: left;
+    flex-shrink: 0;
 }
 
 header .logo div{
-    height: 100%;
-    display: table-cell;
-    vertical-align: middle;
+    display: flex;
+    align-items: center;
 }
 
 header .logo img{
@@ -41,15 +43,19 @@ header .logo img{
 }
 
 header nav{
-    float: right;
+    display: flex;
+    align-items: center;
+    gap: 30px;
     height: 100%;
+    flex-wrap: wrap;
 }
 
 header nav li{
-    display: table;
+    display: flex;
+    align-items: center;
     height: 100%;
-    float: left;
-    margin-right: 30px;
+    margin-right: 0;
+    white-space: nowrap;
 }
 
 header nav li:last-of-type{
@@ -57,8 +63,8 @@ header nav li:last-of-type{
 }
 
 header nav span {
-    display: table-cell;
-    vertical-align: middle;
+    display: flex;
+    align-items: center;
 }
 
 header nav a{
@@ -82,12 +88,16 @@ header nav .button:hover{
         height: 80px;
     }
 
+    header .inner {
+        padding: 0 15px;
+    }
+
     header .logo img {
         height: 40px;
     }
 
-    header nav li {
-        margin-right: 20px;
+    header nav {
+        gap: 20px;
     }
 
     header nav a {
@@ -101,13 +111,17 @@ header nav .button:hover{
         height: 70px;
     }
 
+    header .inner {
+        padding: 0 12px;
+    }
+
     header .logo img {
         height: 35px;
         margin-top: 3px;
     }
 
-    header nav li {
-        margin-right: 15px;
+    header nav {
+        gap: 12px;
     }
 
     header nav a {
@@ -126,13 +140,17 @@ header nav .button:hover{
         height: 60px;
     }
 
+    header .inner {
+        padding: 0 8px;
+    }
+
     header .logo img {
         height: 30px;
         margin-top: 2px;
     }
 
-    header nav li {
-        margin-right: 10px;
+    header nav {
+        gap: 8px;
     }
 
     header nav a {
