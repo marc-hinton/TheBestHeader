@@ -6,6 +6,23 @@
     text-decoration: none;
 }
 
+/* Skip to content link - hidden but accessible */
+.skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #1ab26b;
+    color: #FFF;
+    padding: 8px 12px;
+    text-decoration: none;
+    z-index: 100;
+    border-radius: 0 0 4px 0;
+}
+
+.skip-to-content:focus {
+    top: 0;
+}
+
 header{
     width: 100vw;
     height: 100px;
@@ -60,6 +77,23 @@ header nav span {
 
 header nav a{
     color: #101010;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.2s ease, outline 0.2s ease;
+}
+
+header nav a:focus{
+    outline: 2px solid #1ab26b;
+    outline-offset: 2px;
+}
+
+header nav a:focus-visible{
+    outline: 2px solid #1ab26b;
+    outline-offset: 2px;
+}
+
+header nav a:hover{
+    color: #1ab26b;
 }
 
 header nav .button{
@@ -67,8 +101,19 @@ header nav .button{
     color: #FFF;
     padding: 10px 20px;
     border-radius: 4px;
+    display: inline-block;
 }
 
 header nav .button:hover{
     filter: brightness(1.05);
+}
+
+header nav .button:focus{
+    outline: 2px solid #101010;
+    outline-offset: 2px;
+}
+
+header nav .button:focus-visible{
+    outline: 2px solid #101010;
+    outline-offset: 2px;
 }
