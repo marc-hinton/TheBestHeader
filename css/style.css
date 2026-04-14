@@ -6,6 +6,24 @@
     text-decoration: none;
 }
 
+/* Skip link - hidden by default, visible on focus */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #1ab26b;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
 header{
     width: 100vw;
     height: 100px;
@@ -60,6 +78,27 @@ header nav span {
 
 header nav a{
     color: #101010;
+    /* Ensure links have visible focus state for keyboard navigation */
+    transition: outline-offset 0.2s ease, outline 0.2s ease;
+}
+
+/* Focus visible for keyboard navigation - visible outline */
+header nav a:focus-visible {
+    outline: 2px solid #1ab26b;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Fallback focus state for browsers that don't support :focus-visible */
+header nav a:focus {
+    outline: 2px solid #1ab26b;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Remove focus outline when using mouse (pointer) */
+header nav a:focus:not(:focus-visible) {
+    outline: none;
 }
 
 header nav .button{
@@ -67,8 +106,28 @@ header nav .button{
     color: #FFF;
     padding: 10px 20px;
     border-radius: 4px;
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block;
+    border: 2px solid transparent;
 }
 
 header nav .button:hover{
     filter: brightness(1.05);
+}
+
+/* Focus visible state for button - uses box-shadow for visibility */
+header nav .button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 178, 107, 0.3), inset 0 0 0 2px #FFF;
+}
+
+/* Fallback focus state */
+header nav .button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 178, 107, 0.3), inset 0 0 0 2px #FFF;
+}
+
+/* Remove outline when using mouse */
+header nav .button:focus:not(:focus-visible) {
+    box-shadow: none;
 }
