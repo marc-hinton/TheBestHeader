@@ -21,15 +21,10 @@ header .inner{
 }
 
 header .logo{
-    display: table;
+    display: flex;
+    align-items: center;
     height: 100%;
     float: left;
-}
-
-header .logo div{
-    height: 100%;
-    display: table-cell;
-    vertical-align: middle;
 }
 
 header .logo img{
@@ -42,20 +37,20 @@ header nav{
     height: 100%;
 }
 
-header nav li{
-    display: table;
+header nav ul{
+    display: flex;
+    align-items: center;
     height: 100%;
-    float: left;
+    list-style: none;
+}
+
+header nav li{
+    display: inline-block;
     margin-right: 30px;
 }
 
 header nav li:last-of-type{
     margin-right: 0;
-}
-
-header nav span {
-    display: table-cell;
-    vertical-align: middle;
 }
 
 header nav a{
