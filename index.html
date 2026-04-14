@@ -15,31 +15,43 @@
     <title>Document</title>
 </head>
 <body>
+    <!-- Skip link for keyboard users and screen readers to jump to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Start of the header -->
-    <header>
+    <header role="banner">
         <div class="inner">
             <div class="logo">
                 <div>
                     <!-- The below line can be an image or a h1, either will work -->
-                    <img src="assets/logo.png" alt="Google logo">
+                    <!-- Logo alt text describes the brand/logo purpose for accessibility -->
+                    <img src="assets/logo.png" alt="TheBestHeader - Main logo">
                     <!-- <h1>My Logo</h1> -->
                 </div>
             </div>
 
-            <nav>
+            <!-- Navigation landmark with semantic ul/li structure -->
+            <nav aria-label="Main navigation">
                 <!-- Each of the below lines look complicated. There is a reason for this markup though!
                 <li> tag will be the container for the table.
                 <span> will be the part that centers the content inside it
                 <a> is the actual clickable part -->
-                <li><span><a href="">About</a></span></li>
-                <li><span><a href="">Work</a></span></li>
-                <li><span><a href="">History</a></span></li>
-                <li><span><a href="" class="button">Contact</a></span></li>
-                <!-- On the line above, remove the class="button" if you don't want the final
-                element to be a button -->
+                <ul>
+                    <li><span><a href="">About</a></span></li>
+                    <li><span><a href="">Work</a></span></li>
+                    <li><span><a href="">History</a></span></li>
+                    <li><span><a href="" class="button" role="button">Contact</a></span></li>
+                    <!-- On the line above, remove the class="button" if you don't want the final
+                    element to be a button -->
+                </ul>
             </nav>
         </div>
     </header>
-    <!-- End of the header --> 
+    <!-- End of the header -->
+
+    <!-- Main content area (placeholder for actual content) -->
+    <main id="main-content">
+        <!-- Content goes here -->
+    </main>
 </body>
 </html>
