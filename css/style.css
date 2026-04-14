@@ -16,20 +16,20 @@ header{
 header .inner{
     width: 1300px; /* This is the inner width of the content inside of your header (80%, etc) */
     height: 100%;
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 0 auto;
 }
 
 header .logo{
-    display: table;
-    height: 100%;
-    float: left;
+    display: flex;
+    align-items: center;
 }
 
 header .logo div{
-    height: 100%;
-    display: table-cell;
-    vertical-align: middle;
+    display: flex;
+    align-items: center;
 }
 
 header .logo img{
@@ -38,24 +38,19 @@ header .logo img{
 }
 
 header nav{
-    float: right;
-    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
 
 header nav li{
-    display: table;
-    height: 100%;
-    float: left;
-    margin-right: 30px;
-}
-
-header nav li:last-of-type{
-    margin-right: 0;
+    display: flex;
+    align-items: center;
 }
 
 header nav span {
-    display: table-cell;
-    vertical-align: middle;
+    display: flex;
+    align-items: center;
 }
 
 header nav a{
