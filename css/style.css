@@ -60,6 +60,20 @@ header nav span {
 
 header nav a{
     color: #101010;
+    /* Focus styles for keyboard navigation accessibility */
+    transition: outline-offset 0.2s ease;
+}
+
+/* Focus styles for keyboard navigation */
+header nav a:focus {
+    outline: 3px solid #1ab26b;
+    outline-offset: 2px;
+}
+
+/* Focus-visible provides focus indicator only for keyboard navigation */
+header nav a:focus-visible {
+    outline: 3px solid #1ab26b;
+    outline-offset: 2px;
 }
 
 header nav .button{
@@ -71,4 +85,17 @@ header nav .button{
 
 header nav .button:hover{
     filter: brightness(1.05);
+}
+
+/* Focus states for button - for keyboard navigation */
+header nav .button:focus {
+    outline: 2px solid #FFF;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #1ab26b;
+}
+
+header nav .button:focus-visible {
+    outline: 2px solid #FFF;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #1ab26b;
 }
