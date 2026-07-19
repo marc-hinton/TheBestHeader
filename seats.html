@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- This is the style for the header -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- This is just a font that we'll be using. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Stripe.js is required to initiate the hosted Checkout redirect -->
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <title>Add seats</title>
+</head>
+<body>
+    <!-- Start of the header -->
+    <header>
+        <div class="inner">
+            <div class="logo">
+                <div>
+                    <img src="assets/logo.png" alt="Google logo">
+                </div>
+            </div>
+
+            <nav>
+                <li><span><a href="index.html">Home</a></span></li>
+                <li><span><a href="seats.html">Seats</a></span></li>
+                <li><span><a href="" class="button">Contact</a></span></li>
+            </nav>
+        </div>
+    </header>
+    <!-- End of the header -->
+
+    <main class="seats-page">
+        <section class="seats-card">
+            <h1>Add more seats</h1>
+            <p class="lead">
+                Need to bring more teammates in before your next billing date?
+                Buy additional seats now — you'll only be charged the prorated
+                amount for the remainder of the current billing cycle.
+            </p>
+
+            <form id="seat-purchase-form" class="seat-form" novalidate>
+                <label for="seat-quantity">Extra seats to add</label>
+                <input
+                    id="seat-quantity"
+                    name="quantity"
+                    type="number"
+                    min="1"
+                    max="500"
+                    step="1"
+                    value="1"
+                    required
+                />
+
+                <dl class="seat-summary">
+                    <dt>Price per seat / month</dt>
+                    <dd><span id="seat-unit-price">$10.00</span></dd>
+
+                    <dt>Days remaining in cycle</dt>
+                    <dd><span id="seat-days-remaining">15</span> / <span id="seat-days-total">30</span></dd>
+
+                    <dt>Prorated charge today</dt>
+                    <dd><strong id="seat-prorated-total">$5.00</strong></dd>
+                </dl>
+
+                <button type="submit" id="seat-checkout-button" class="button">
+                    Checkout with Stripe
+                </button>
+
+                <p id="seat-error" class="seat-error" hidden></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="assets/seats.js"></script>
+</body>
+</html>

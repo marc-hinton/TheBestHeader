@@ -72,3 +72,91 @@ header nav .button{
 header nav .button:hover{
     filter: brightness(1.05);
 }
+/* ---- Seat add-on purchase page ---- */
+.seats-page{
+    font-family: 'Poppins';
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.seats-card{
+    width: 100%;
+    max-width: 520px;
+    border: solid 1px rgba(16, 16, 16, 0.1);
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 4px 12px rgba(16, 16, 16, 0.04);
+}
+
+.seats-card h1{
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.seats-card .lead{
+    color: #555;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.seat-form label{
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.seat-form input[type="number"]{
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: solid 1px rgba(16, 16, 16, 0.2);
+    border-radius: 4px;
+    font-family: inherit;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+}
+
+.seat-summary{
+    margin-bottom: 24px;
+    border-top: solid 1px rgba(16, 16, 16, 0.08);
+    padding-top: 16px;
+}
+
+.seat-summary dt{
+    float: left;
+    clear: left;
+    color: #555;
+    padding: 6px 0;
+}
+
+.seat-summary dd{
+    text-align: right;
+    padding: 6px 0;
+}
+
+.seat-form .button{
+    display: inline-block;
+    background-color: #1ab26b;
+    color: #FFF;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.seat-form .button:hover{
+    filter: brightness(1.05);
+}
+
+.seat-form .button[disabled]{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.seat-error{
+    color: #c0392b;
+    margin-top: 16px;
+}
